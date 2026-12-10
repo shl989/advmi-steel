@@ -9,5 +9,9 @@ campaign:
   initial_queries: 5
   max_queries: 30
   min_elongation_pct: 8.0
+  lower_bound_sd: 1.0
+  matern_nu: 2.5
+  length_scale: 3.6
+  white_noise: 0.01
 evaluation:
   top_fraction_of_feasible: 0.05
