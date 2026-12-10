@@ -1,0 +1,61 @@
+# Safe Bayesian optimization for high-strength, ductile steels
+
+Retrospective (pool-based) campaign on matminer's `steel_strength` table.
+Goal: find steels with the highest yield strength while keeping elongation at or above 8%.
+A query whose elongation is below 8% counts as a failed experiment.
+
+Compared methods, 30 paired seeds, 30 queries per run (5 shared random starts included):
+
+- `random`: uniform random selection
+- `ei`: expected improvement on yield strength, no constraint
+- `constrained_ei` (Safe EI): EI restricted to candidates whose predicted elongation
+  (GP mean − 1 SD) is at least 8%
+
+Design choices and their reasons are in `DECISIONS.md`. All settings are in `config.yaml`.
+
+## Environment
+
+Run inside WSL Ubuntu (or Linux/macOS) with conda.
+
+```bash
+conda env create -f environment.yml
+conda activate advmi
+```
+
+The first run downloads `steel_strength` through matminer, so it needs internet access once.
+
+## Reproduce
+
+Run from the repository root, in this order:
+
+```bash
+python scripts/01_audit_pool.py            # pool audit -> results/pool_audit.txt
+python scripts/02_run_campaign.py          # seed-0 pilot -> results/pilot_query_log.csv
+python scripts/02_run_campaign.py --full   # 30 seeds x 3 methods, then evaluation
+```
+
+The full run checks the budget, shared starts, query order and the Safe EI screen,
+and stops with an error if any check fails.
+
+## Outputs
+
+| File | Content |
+|---|---|
+| `results/query_log.csv` | every query: seed, method, candidate, measurements, UTC time, source |
+| `results/curves.csv` | best feasible strength and cumulative failures after each query |
+| `results/summary.csv` | final comparison per method |
+| `figures/best_so_far.png` | best feasible yield strength vs. queries (mean ± 1 SD) |
+| `figures/failures.png` | cumulative elongation violations vs. queries (mean ± 1 SD) |
+
+## Expected headline numbers
+
+Pool: 303 steels (9 rows without elongation removed). Success = reaching the top 14
+feasible steels (yield strength ≥ 1825.8 MPa).
+
+| Method | Success rate | Best feasible yield (MPa, mean ± SD) | Failures per run (mean ± SD) |
+|---|---|---|---|
+| Safe EI | 28/30 | 2273 ± 237 | 6.3 ± 1.4 |
+| EI | 27/30 | 2213 ± 244 | 11.6 ± 1.9 |
+| Random | 23/30 | 2117 ± 299 | 4.0 ± 1.5 |
+
+Seeds are fixed in `config.yaml`, so a rerun should reproduce these values.

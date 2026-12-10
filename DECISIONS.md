@@ -22,9 +22,10 @@ The budget is floor(303 × 0.10) = 30 queries per method per seed. Draw five dis
 
 Fit a StandardScaler to the observed compositions only. Use a fixed Matérn 5/2 kernel with length scale 3.6 (about the square root of 13 standardized inputs) and a WhiteKernel variance of 0.01 in normalized target units. Fixed settings reduce fitting instability with five observations. Update the posterior each round. Both EI rules use the largest observed yield strength as the improvement reference, including failed tests, to isolate the effect of filtering. Only qualifying measurements count toward reported best feasible strength.
 
-After initialization, constrained EI screens for predicted elongation mean minus one predictive standard deviation of at least 8%. This is a heuristic screening margin, not a safety guarantee. Stop if the screen is empty. These are provisional choices for the pilot.
+After initialization, constrained EI screens for predicted elongation mean minus one predictive standard deviation of at least 8%. This is a heuristic screening margin, not a safety guarantee. Stop if the screen is empty. These settings were fixed after the seed-0 pilot and before the 30-seed comparison, and were not changed after seeing its results.
 
 ## AI assistance
 
 OpenAI Codex helped draft the audit script, interpret the aggregate counts and document the design. The student ran the audit in the advmi environment.
 Codex also implemented the query selection pilot and proposed the fixed kernel and screening parameters.
+Claude (Anthropic) reviewed the campaign and evaluation code against the course rules and drafted the README.
