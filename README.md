@@ -33,6 +33,7 @@ python scripts/01_audit_pool.py            # pool audit -> results/pool_audit.tx
 python scripts/02_run_campaign.py          # seed-0 pilot -> results/pilot_query_log.csv
 python scripts/02_run_campaign.py --full   # 30 seeds x 3 methods, then evaluation
 python scripts/03_diagnose.py              # post-hoc diagnosis, reads results only
+python scripts/04_method_figures.py        # data figures for the method slides
 ```
 
 The full run checks the budget, shared starts, query order and the Safe EI screen,
@@ -52,6 +53,11 @@ and stops with an error if any check fails.
 | `figures/queried_points.png` | where each method queried in the strength–elongation plane |
 | `figures/failure_diagnosis.png` | Safe EI: predicted elongation lower bound vs. measured |
 | `figures/risk_by_strength.png` | failure share of the pool by yield-strength bin |
+| `figures/pool_overview.png` | all 303 steels, threshold and the 14 target steels |
+| `figures/target_histogram.png` | yield-strength histogram split by the elongation threshold |
+| `figures/surrogate_parity.png` | GPs trained on 30 random steels: predicted vs. measured |
+| `figures/selection_snapshot.png` | one logged Safe EI decision, recomputed and checked |
+| `results/surrogate_check.csv` | R² and mean − 1 SD coverage behind the parity figure |
 
 ## Expected headline numbers
 
