@@ -1,0 +1,35 @@
+Source: matminer steel_strength
+Raw rows: 312
+Missing values by column:
+formula             0
+c                   0
+mn                  0
+si                  0
+cr                  0
+ni                  0
+mo                  0
+v                   0
+n                   0
+nb                  0
+co                  0
+w                   0
+al                  0
+ti                  0
+yield strength      0
+tensile strength    0
+elongation          9
+Rows with incomplete composition: 0
+Duplicate groups by exact element percentages: 0
+Rows in those groups: 0
+Elongation (%) distribution:
+count    303.000000
+mean      14.007261
+std        5.095974
+min        2.000000
+25%       10.800000
+50%       14.800000
+75%       17.300000
+max       35.000000
+Elongation < 3%: 4/303 (1.32%)
+Elongation < 5%: 14/303 (4.62%)
+Elongation < 8%: 36/303 (11.88%)
