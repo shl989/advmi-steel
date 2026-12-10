@@ -32,6 +32,7 @@ Run from the repository root, in this order:
 python scripts/01_audit_pool.py            # pool audit -> results/pool_audit.txt
 python scripts/02_run_campaign.py          # seed-0 pilot -> results/pilot_query_log.csv
 python scripts/02_run_campaign.py --full   # 30 seeds x 3 methods, then evaluation
+python scripts/03_diagnose.py              # post-hoc diagnosis, reads results only
 ```
 
 The full run checks the budget, shared starts, query order and the Safe EI screen,
@@ -46,6 +47,11 @@ and stops with an error if any check fails.
 | `results/summary.csv` | final comparison per method |
 | `figures/best_so_far.png` | best feasible yield strength vs. queries (mean ± 1 SD) |
 | `figures/failures.png` | cumulative elongation violations vs. queries (mean ± 1 SD) |
+| `results/paired_ci.csv` | per-seed paired differences between methods, bootstrap 95% CI |
+| `results/risk_by_strength.csv` | share of pool steels below 8% elongation by yield-strength bin |
+| `figures/queried_points.png` | where each method queried in the strength–elongation plane |
+| `figures/failure_diagnosis.png` | Safe EI: predicted elongation lower bound vs. measured |
+| `figures/risk_by_strength.png` | failure share of the pool by yield-strength bin |
 
 ## Expected headline numbers
 
