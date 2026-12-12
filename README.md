@@ -71,3 +71,5 @@ feasible steels (yield strength ≥ 1825.8 MPa).
 | Random | 23/30 | 2117 ± 299 | 4.0 ± 1.5 |
 
 Seeds are fixed in `config.yaml`, so a rerun should reproduce these values.
+A fresh clone run in a new environment reproduced every results CSV and figure exactly;
+only `results/query_log.csv` and `results/pilot_query_log.csv` differ, in the `queried_at_utc` column.

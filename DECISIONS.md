@@ -28,4 +28,4 @@ After initialization, constrained EI screens for predicted elongation mean minus
 
 OpenAI Codex helped draft the audit script, interpret the aggregate counts and document the design. The student ran the audit in the advmi environment.
 Codex also implemented the query selection pilot and proposed the fixed kernel and screening parameters.
-Claude (Anthropic) reviewed the campaign and evaluation code against the course rules and drafted the README.
+Claude (Anthropic) reviewed the campaign and evaluation code against the course rules, drafted the README, wrote the post-hoc analysis scripts (scripts/03_diagnose.py, scripts/04_method_figures.py), and drafted the slide deck and the English talk script. The student ran every script in the advmi environment and checked the reproduction in a fresh clone and environment.
